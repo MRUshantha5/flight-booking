@@ -5,13 +5,94 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Booking-Success</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        .logo {
+            margin-bottom: 30px;
+        }
+        .logo img {
+            width: 100px;
+            height: 100px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        h2 {
+            color: #2ecc71;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        p {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        .flight-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 40px;
+            background-color: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        a:hover {
+            background-color: #5568d3;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+    </style>
 </head>
 
 <body>
-    <h2>Flight Booking Successfully..</h2>
-    <p>Thank You,{{ name}}!</p>
-    <p>Your flight {{flight}} on{date} is confirmed.</p>
-    <a href="/">Book To Home </a>
+    <div class="container">
+        <div class="logo">
+            <img src="/static/airplane-logo.svg" alt="Airplane Logo">
+        </div>
+        <h2>✈️ Booking Confirmed!</h2>
+        <p>Thank You, <strong>{{ name }}</strong>!</p>
+        <div class="flight-details">
+            <p><strong>Flight:</strong> {{ flight }}</p>
+            <p><strong>Date:</strong> {{ date }}</p>
+        </div>
+        <p>Your booking is confirmed. Have a great flight!</p>
+        <a href="/">← Back To Home</a>
+    </div>
 </body>
 
 </html>
